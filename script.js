@@ -88,9 +88,10 @@ formComponente.addEventListener("submit", function (event) {
 
     // Captura os valores do formulário
     const nomeComponente = document.querySelector("#nome").value;
-    const quantidadeComponente = document.querySelector("#quantidade").value;
+    const quantidadeComponente = Number(document.querySelector("#quantidade").value);
     const marcaComponente = document.querySelector("#marca").value;
     const tamanhoComponente = document.querySelector("#tamanho").value;
+    const estoqueMinimo = Number(document.querySelector("#estoque-minimo").value);
 
     // Conta os componentes existentes na tabela
     const totalComponentes = corpoTabela.querySelectorAll("tr").length;
@@ -117,10 +118,17 @@ formComponente.addEventListener("submit", function (event) {
         nome: nomeComponente,
         quantidade: quantidadeComponente,
         marca: marcaComponente,
-        tamanho: tamanhoComponente
+        tamanho: tamanhoComponente,
+        estoque: estoqueMinimo
     };
 
     console.log(componente);
+
+    if (componente.estoque === 0) {
+        console.log("Sem estoque")
+    } else if (componente.estoque <= 0) {
+        console.log("Estoque não pode ser menor, reponha")
+    }
 
     const novaLinha = document.createElement("tr");
     const celulaCodigo = document.createElement("td");
@@ -133,12 +141,15 @@ formComponente.addEventListener("submit", function (event) {
     celulaMarca.textContent = componente.marca;
     const celulaTamanho = document.createElement("td");
     celulaTamanho.textContent = componente.tamanho;
+     const celulaEstoque = document.createElement("td");
+    celulaEstoque.textContent = componente.estoque;
 
     novaLinha.appendChild(celulaCodigo)
     novaLinha.appendChild(celulaNome);
     novaLinha.appendChild(celulaMarca);
     novaLinha.appendChild(celulaTamanho);
     novaLinha.appendChild(celulaQuantidade);
+    novaLinha.appendChild(celulaEstoque);
     
 
     // Adiciona a nova linha ao corpo da tabela
