@@ -1,97 +1,159 @@
-const menulateral = document.querySelector(".menu-lateral");// Seleciona o menu lateral
-const botaoRecolher = document.querySelector("#botao-menu");// Seleciona o botão de recolher o menu
-const pesquisar = document.querySelector(".pesquisa");// Seleciona o campo de pesquisa
-const filtro = document.querySelector(".filtro");// Seleciona o filtro de componentes
-const linhasTabela = document.querySelectorAll(".corpo-tabela tr");// Seleciona todas as linhas da tabela
-const botaoNovoComponente = document.querySelector(".botao-componente-cadastro");// Seleciona o botão de novo componente
-const modalComponente = document.querySelector("#modal-componente");// Seleciona o modal de cadastro
-const botaoCancelar = document.querySelector(".botao-cancelar-cadastro");// Seleciona o botão de cancelar
-const botaoFechar = document.querySelector(".fechar-modal");// Seleciona o botão X do modal
-const formComponente = document.querySelector("#form-componente"); // Seleciona o formulário de cadastro
+
+/* ========================================
+   SELEÇÃO DOS ELEMENTOS
+======================================== */
+
+const menulateral = document.querySelector(".menu-lateral");
+const botaoRecolher = document.querySelector("#botao-menu");
+
+const pesquisar = document.querySelector(".pesquisa");
+const filtro = document.querySelector(".filtro");
+
+const botaoNovoComponente = document.querySelector(".botao-componente-cadastro");
+const modalComponente = document.querySelector("#modal-componente");
+
+const botaoCancelar = document.querySelector(".botao-cancelar-cadastro");
+const botaoFechar = document.querySelector(".fechar-modal");
+
+const formComponente = document.querySelector("#form-componente");
 const corpoTabela = document.querySelector(".corpo-tabela");
 
-// MENU LATERAL
 
-// Recolhe ou expande o menu lateral ao clicar no botão
+/* ========================================
+   MENU LATERAL
+======================================== */
+
+// Recolhe ou expande o menu lateral
 botaoRecolher.addEventListener("click", function () {
-    // Adiciona ou remove a classe recolhido
+
     menulateral.classList.toggle("recolhido");
 
 });
 
-// PESQUISA E FILTRO DE COMPONENTES
 
-// Função para atualizar a tabela de acordo com a pesquisa e o filtro
+/* ========================================
+   PESQUISA E FILTRO DE COMPONENTES
+======================================== */
+
+// Atualiza a tabela de acordo com a pesquisa e o filtro
 function atualizarTabela() {
-    // Pega o texto digitado e transforma em letras minúsculas
+
+    // Seleciona todas as linhas atuais da tabela
+    const linhasTabela = document.querySelectorAll(".corpo-tabela tr");
+
+    // Captura o texto pesquisado
     const textoPesquisado = pesquisar.value.toLowerCase();
-    // Pega o valor selecionado no filtro
+
+    // Captura o valor selecionado no filtro
     const valorSelecionado = filtro.value;
+
     // Percorre todas as linhas da tabela
     linhasTabela.forEach(function (linha) {
-        // Pega o texto da linha e transforma em letras minúsculas
+
         const textoLinha = linha.textContent.toLowerCase();
+
         // Verifica se a linha corresponde à pesquisa e ao filtro
         if (
-            // Verifica se a linha contém o texto pesquisado
             textoLinha.includes(textoPesquisado) &&
             (
-                // Verifica se o filtro está selecionado como Todos
                 valorSelecionado === "Todos" ||
-                // Verifica se a linha contém o valor do filtro
                 textoLinha.includes(valorSelecionado.toLowerCase())
             )
         ) {
-            // Mostra a linha se atender às condições
+
+            // Mostra a linha
             linha.style.display = "table-row";
+
         } else {
-            // Esconde a linha se não atender às condições
+
+            // Esconde a linha
             linha.style.display = "none";
+
         }
+
     });
+
 }
 
-// Atualiza a tabela sempre que digitar ou apagar algo na pesquisa
+// Atualiza a tabela ao digitar na pesquisa
 pesquisar.addEventListener("input", function () {
+
     atualizarTabela();
+
 });
 
-// Atualiza a tabela quando mudar a opção do filtro
+// Atualiza a tabela ao alterar o filtro
 filtro.addEventListener("change", function () {
+
     atualizarTabela();
+
 });
 
-// MODAL DE CADASTRO DE COMPONENTES
 
-// Abre o modal ao clicar no botão Novo Componente
+/* ========================================
+   MODAL DE CADASTRO
+======================================== */
+
+// Abre o modal de cadastro
 botaoNovoComponente.addEventListener("click", function () {
-    // Adiciona a classe ativo para mostrar o modal
+
     modalComponente.classList.add("ativo");
 
 });
 
-// Fecha o modal ao clicar no botão Cancelar
+// Fecha o modal ao clicar em Cancelar
 botaoCancelar.addEventListener("click", function () {
-    // Remove a classe ativo para esconder o modal
+
     modalComponente.classList.remove("ativo");
+
 });
 
-// Fecha o modal ao clicar no botão X
+// Fecha o modal ao clicar no X
 botaoFechar.addEventListener("click", function () {
-    // Remove a classe ativo para esconder o modal
+
     modalComponente.classList.remove("ativo");
+
 });
 
-// CADASTRO DE COMPONENTES
+
+/* ========================================
+   CADASTRO DE COMPONENTES
+======================================== */
+
 formComponente.addEventListener("submit", function (event) {
+
+    // Impede que a página seja recarregada
     event.preventDefault();
 
-    // Captura os valores do formulário
+
+    /* ----------------------------------------
+       CAPTURA DOS DADOS DO FORMULÁRIO
+    ---------------------------------------- */
+
     const nomeComponente = document.querySelector("#nome").value;
-    const quantidadeComponente = Number(document.querySelector("#quantidade").value);
+
+    const quantidadeComponente = Number(
+        document.querySelector("#quantidade").value
+    );
+
     const marcaComponente = document.querySelector("#marca").value;
+
     const tamanhoComponente = document.querySelector("#tamanho").value;
-    const estoqueMinimo = Number(document.querySelector("#estoque-minimo").value);
+
+    const campoEstoqueMinimo = document.querySelector("#estoque-minimo");
+
+    // Verifica se o campo existe no HTML
+    if (!campoEstoqueMinimo) {
+        console.error("Campo estoque-minimo não encontrado.");
+        return;
+    }
+
+    const estoqueMinimo = Number(campoEstoqueMinimo.value);
+
+
+    /* ----------------------------------------
+       GERAÇÃO DO CÓDIGO DO COMPONENTE
+    ---------------------------------------- */
 
     // Conta os componentes existentes na tabela
     const totalComponentes = corpoTabela.querySelectorAll("tr").length;
@@ -105,14 +167,14 @@ formComponente.addEventListener("submit", function (event) {
     // Formata o número com zeros à esquerda
     const numeroFormatado = texto.padStart(3, "0");
 
+    // Gera o código do componente
     const codigoComponente = "COMP-" + numeroFormatado;
 
-    console.log(codigoComponente);
 
+    /* ----------------------------------------
+       OBJETO DO COMPONENTE
+    ---------------------------------------- */
 
-    // Aqui vamos calcular o próximo número
-
-    // Cria o objeto do componente
     const componente = {
         codigo: codigoComponente,
         nome: nomeComponente,
@@ -122,41 +184,120 @@ formComponente.addEventListener("submit", function (event) {
         estoque: estoqueMinimo
     };
 
-    console.log(componente);
 
-    if (componente.estoque === 0) {
-        console.log("Sem estoque")
-    } else if (componente.estoque <= 0) {
-        console.log("Estoque não pode ser menor, reponha")
+    /* ----------------------------------------
+       STATUS AUTOMÁTICO
+    ---------------------------------------- */
+
+    let statusComponentes;
+
+    // Verifica a quantidade disponível
+    if (componente.quantidade === 0) {
+
+        statusComponentes = "Sem estoque";
+
+    } else if (componente.quantidade <= componente.estoque) {
+
+        statusComponentes = "Estoque baixo";
+
+    } else {
+
+        statusComponentes = "Em estoque";
+
     }
 
+
+    /* ----------------------------------------
+       CRIAÇÃO DA LINHA E DAS CÉLULAS
+    ---------------------------------------- */
+
     const novaLinha = document.createElement("tr");
+
+    // Código
     const celulaCodigo = document.createElement("td");
     celulaCodigo.textContent = componente.codigo;
+
+    // Nome
     const celulaNome = document.createElement("td");
     celulaNome.textContent = componente.nome;
-    const celulaQuantidade = document.createElement("td");
-    celulaQuantidade.textContent = componente.quantidade;
+
+    // Marca
     const celulaMarca = document.createElement("td");
     celulaMarca.textContent = componente.marca;
+
+    // Tamanho
     const celulaTamanho = document.createElement("td");
     celulaTamanho.textContent = componente.tamanho;
-     const celulaEstoque = document.createElement("td");
+
+    // Quantidade
+    const celulaQuantidade = document.createElement("td");
+    celulaQuantidade.textContent = componente.quantidade;
+
+    // Estoque mínimo
+    const celulaEstoque = document.createElement("td");
     celulaEstoque.textContent = componente.estoque;
 
-    novaLinha.appendChild(celulaCodigo)
+
+    /* ----------------------------------------
+       CRIAÇÃO DA CÉLULA DE STATUS
+    ---------------------------------------- */
+
+    const celulaStatus = document.createElement("td");
+
+    const spanStatus = document.createElement("span");
+
+    // Adiciona o texto do status
+    spanStatus.textContent = statusComponentes;
+
+    // Adiciona a classe principal
+    spanStatus.classList.add("status");
+
+    // Adiciona a classe de acordo com o status
+    if (statusComponentes === "Sem estoque") {
+
+        spanStatus.classList.add("status-sem-estoque");
+
+    } else if (statusComponentes === "Estoque baixo") {
+
+        spanStatus.classList.add("status-baixo");
+
+    } else {
+
+        spanStatus.classList.add("status");
+
+    }
+
+    // Adiciona o span dentro da célula
+    celulaStatus.appendChild(spanStatus);
+
+
+    /* ----------------------------------------
+       ADICIONA AS CÉLULAS À LINHA
+    ---------------------------------------- */
+
+    novaLinha.appendChild(celulaCodigo);
     novaLinha.appendChild(celulaNome);
     novaLinha.appendChild(celulaMarca);
     novaLinha.appendChild(celulaTamanho);
     novaLinha.appendChild(celulaQuantidade);
     novaLinha.appendChild(celulaEstoque);
-    
+    novaLinha.appendChild(celulaStatus);
 
-    // Adiciona a nova linha ao corpo da tabela
+
+    /* ----------------------------------------
+       FINALIZAÇÃO DO CADASTRO
+    ---------------------------------------- */
+
+    // Adiciona a nova linha à tabela
     corpoTabela.appendChild(novaLinha);
+
     // Limpa os campos do formulário
     formComponente.reset();
-    // Fecha o modal após cadastrar o componente
+
+    // Fecha o modal de cadastro
     modalComponente.classList.remove("ativo");
+
+    // Atualiza a pesquisa e o filtro
+    atualizarTabela();
 
 });
