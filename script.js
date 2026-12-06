@@ -1,4 +1,3 @@
-
 /* ========================================
    SELEÇÃO DOS ELEMENTOS
 ======================================== */
@@ -272,6 +271,29 @@ formComponente.addEventListener("submit", function (event) {
 
 
     /* ----------------------------------------
+       CRIAÇÃO DA CÉLULA DE AÇÕES
+    ---------------------------------------- */
+
+    // Cria a célula de ações
+    const celulaAcoes = document.createElement("td");
+
+    // Adiciona a classe para estilizar a célula
+    celulaAcoes.classList.add("celula-acoes");
+
+    // Cria o ícone de editar
+    const iconeEditar = document.createElement("i");
+    iconeEditar.classList.add("fa-solid", "fa-pen", "icone-editar");
+
+    // Cria o ícone de excluir
+    const iconeExcluir = document.createElement("i");
+    iconeExcluir.classList.add("fa-solid", "fa-trash-can", "icone-excluir");
+
+    // Adiciona os ícones dentro da célula
+    celulaAcoes.appendChild(iconeEditar);
+    celulaAcoes.appendChild(iconeExcluir);
+
+
+    /* ----------------------------------------
        ADICIONA AS CÉLULAS À LINHA
     ---------------------------------------- */
 
@@ -282,6 +304,7 @@ formComponente.addEventListener("submit", function (event) {
     novaLinha.appendChild(celulaQuantidade);
     novaLinha.appendChild(celulaEstoque);
     novaLinha.appendChild(celulaStatus);
+    novaLinha.appendChild(celulaAcoes);
 
 
     /* ----------------------------------------

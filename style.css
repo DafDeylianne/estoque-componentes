@@ -1,3 +1,4 @@
+
 /* ========================================
    FONTES E VARIÁVEIS
 ======================================== */
@@ -524,6 +525,17 @@
    ÍCONES DE AÇÕES DA TABELA
 ======================================== */
 
+/* Mantém os ícones na mesma linha */
+.celula-acoes {
+    white-space: nowrap;
+
+    /* Centraliza verticalmente a célula */
+    vertical-align: middle;
+
+    /* Remove a diferença de espaçamento do HTML */
+    font-size: 0;
+}
+
 /* Estiliza o ícone de editar */
 .icone-editar {
     color: var(--cor-cards);
@@ -540,10 +552,27 @@
     border-radius: 5px;
 }
 
-/* Define o cursor e o espaçamento dos dois ícones */
+/* Padroniza o tamanho e o alinhamento dos ícones */
 .icone-editar,
 .icone-excluir {
+    display: inline-flex;
+
+    /* Centraliza o desenho dentro do ícone */
+    align-items: center;
+    justify-content: center;
+
+    /* Define o mesmo tamanho para os dois ícones */
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+
+    /* Alinha os dois ícones verticalmente */
+    vertical-align: middle;
+
+    /* Altera o cursor para uma mãozinha */
     cursor: pointer;
+
+    /* Define o espaçamento entre os ícones */
     margin: 0 5px;
 }
 
