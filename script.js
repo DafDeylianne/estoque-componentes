@@ -17,6 +17,10 @@ const botaoFechar = document.querySelector(".fechar-modal");
 const formComponente = document.querySelector("#form-componente");
 const corpoTabela = document.querySelector(".corpo-tabela");
 
+/*DECLARANDO ARRAY*/
+const componentes = [];
+  const usuarioSalvo = localStorage.getItem("componentes");
+
 
 /* ========================================
    MENU LATERAL
@@ -182,6 +186,16 @@ formComponente.addEventListener("submit", function (event) {
         tamanho: tamanhoComponente,
         estoque: estoqueMinimo
     };
+
+    componentes.push(componente);
+    console.log(componente)
+    
+
+    const componentesJSON = JSON.stringify(componentes);
+    console.log(componentes)
+
+    localStorage.setItem("componentes", componentesJSON);
+  
 
 
     /* ----------------------------------------
