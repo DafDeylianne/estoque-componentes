@@ -18,8 +18,12 @@ const formComponente = document.querySelector("#form-componente");
 const corpoTabela = document.querySelector(".corpo-tabela");
 
 /*DECLARANDO ARRAY*/
-const componentes = [];
-  const usuarioSalvo = localStorage.getItem("componentes");
+let componentes = [];
+  const componentesSalvos = localStorage.getItem("componentes");
+
+  if(componentesSalvos !== null) {
+    componentes = JSON.parse(componentesSalvos);
+  }
 
 
 /* ========================================
@@ -195,8 +199,6 @@ formComponente.addEventListener("submit", function (event) {
     console.log(componentes)
 
     localStorage.setItem("componentes", componentesJSON);
-  
-
 
     /* ----------------------------------------
        STATUS AUTOMÁTICO
