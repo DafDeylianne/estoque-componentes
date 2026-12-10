@@ -1,3 +1,4 @@
+
 /* ========================================
    SELEÇÃO DOS ELEMENTOS
 ======================================== */
@@ -17,13 +18,23 @@ const botaoFechar = document.querySelector(".fechar-modal");
 const formComponente = document.querySelector("#form-componente");
 const corpoTabela = document.querySelector(".corpo-tabela");
 
-/*DECLARANDO ARRAY*/
-let componentes = [];
-  const componentesSalvos = localStorage.getItem("componentes");
 
-  if(componentesSalvos !== null) {
+/* ========================================
+   ARRAY E RECUPERAÇÃO DOS COMPONENTES
+======================================== */
+
+// Array para armazenar os componentes
+let componentes = [];
+
+// Recupera os dados salvos no localStorage
+const componentesSalvos = localStorage.getItem("componentes");
+
+// Verifica se existem componentes salvos
+if (componentesSalvos !== null) {
+
     componentes = JSON.parse(componentesSalvos);
-  }
+
+}
 
 
 /* ========================================
@@ -59,21 +70,22 @@ function atualizarTabela() {
 
         const textoLinha = linha.textContent.toLowerCase();
 
+        // Captura o status da linha
+        const statusLinha = linha.querySelector(".status").textContent;
+
         // Verifica se a linha corresponde à pesquisa e ao filtro
         if (
             textoLinha.includes(textoPesquisado) &&
             (
                 valorSelecionado === "Todos" ||
-                textoLinha.includes(valorSelecionado.toLowerCase())
+                statusLinha === valorSelecionado
             )
         ) {
 
-            // Mostra a linha
             linha.style.display = "table-row";
 
         } else {
 
-            // Esconde a linha
             linha.style.display = "none";
 
         }
@@ -124,81 +136,10 @@ botaoFechar.addEventListener("click", function () {
 
 
 /* ========================================
-   CADASTRO DE COMPONENTES
+   CRIAÇÃO DA LINHA DO COMPONENTE
 ======================================== */
 
-formComponente.addEventListener("submit", function (event) {
-
-    // Impede que a página seja recarregada
-    event.preventDefault();
-
-
-    /* ----------------------------------------
-       CAPTURA DOS DADOS DO FORMULÁRIO
-    ---------------------------------------- */
-
-    const nomeComponente = document.querySelector("#nome").value;
-
-    const quantidadeComponente = Number(
-        document.querySelector("#quantidade").value
-    );
-
-    const marcaComponente = document.querySelector("#marca").value;
-
-    const tamanhoComponente = document.querySelector("#tamanho").value;
-
-    const campoEstoqueMinimo = document.querySelector("#estoque-minimo");
-
-    // Verifica se o campo existe no HTML
-    if (!campoEstoqueMinimo) {
-        console.error("Campo estoque-minimo não encontrado.");
-        return;
-    }
-
-    const estoqueMinimo = Number(campoEstoqueMinimo.value);
-
-
-    /* ----------------------------------------
-       GERAÇÃO DO CÓDIGO DO COMPONENTE
-    ---------------------------------------- */
-
-    // Conta os componentes existentes na tabela
-    const totalComponentes = corpoTabela.querySelectorAll("tr").length;
-
-    // Calcula o próximo número
-    const proximoNumero = totalComponentes + 1;
-
-    // Transforma o número em texto
-    const texto = proximoNumero.toString();
-
-    // Formata o número com zeros à esquerda
-    const numeroFormatado = texto.padStart(3, "0");
-
-    // Gera o código do componente
-    const codigoComponente = "COMP-" + numeroFormatado;
-
-
-    /* ----------------------------------------
-       OBJETO DO COMPONENTE
-    ---------------------------------------- */
-
-    const componente = {
-        codigo: codigoComponente,
-        nome: nomeComponente,
-        quantidade: quantidadeComponente,
-        marca: marcaComponente,
-        tamanho: tamanhoComponente,
-        estoque: estoqueMinimo
-    };
-
-    componentes.push(componente);
-    console.log(componente)
-    
-
-    const componentesJSON = JSON.stringify(componentes);
-    console.log(componentes)
-
-    localStorage.setItem("componentes", componentesJSON);
+function criarLinhaComponente(componente) {
 
     /* ----------------------------------------
        STATUS AUTOMÁTICO
@@ -290,7 +231,6 @@ formComponente.addEventListener("submit", function (event) {
        CRIAÇÃO DA CÉLULA DE AÇÕES
     ---------------------------------------- */
 
-    // Cria a célula de ações
     const celulaAcoes = document.createElement("td");
 
     // Adiciona a classe para estilizar a célula
@@ -298,11 +238,19 @@ formComponente.addEventListener("submit", function (event) {
 
     // Cria o ícone de editar
     const iconeEditar = document.createElement("i");
-    iconeEditar.classList.add("fa-solid", "fa-pen", "icone-editar");
+    iconeEditar.classList.add(
+        "fa-solid",
+        "fa-pen",
+        "icone-editar"
+    );
 
     // Cria o ícone de excluir
     const iconeExcluir = document.createElement("i");
-    iconeExcluir.classList.add("fa-solid", "fa-trash-can", "icone-excluir");
+    iconeExcluir.classList.add(
+        "fa-solid",
+        "fa-trash-can",
+        "icone-excluir"
+    );
 
     // Adiciona os ícones dentro da célula
     celulaAcoes.appendChild(iconeEditar);
@@ -322,13 +270,105 @@ formComponente.addEventListener("submit", function (event) {
     novaLinha.appendChild(celulaStatus);
     novaLinha.appendChild(celulaAcoes);
 
+    // Adiciona a linha à tabela
+    corpoTabela.appendChild(novaLinha);
+
+}
+
+
+/* ========================================
+   CADASTRO DE COMPONENTES
+======================================== */
+
+formComponente.addEventListener("submit", function (event) {
+
+    // Impede que a página seja recarregada
+    event.preventDefault();
+
+
+    /* ----------------------------------------
+       CAPTURA DOS DADOS DO FORMULÁRIO
+    ---------------------------------------- */
+
+    const nomeComponente = document.querySelector("#nome").value;
+
+    const quantidadeComponente = Number(
+        document.querySelector("#quantidade").value
+    );
+
+    const marcaComponente = document.querySelector("#marca").value;
+
+    const tamanhoComponente = document.querySelector("#tamanho").value;
+
+    const campoEstoqueMinimo = document.querySelector("#estoque-minimo");
+
+    // Verifica se o campo existe no HTML
+    if (!campoEstoqueMinimo) {
+
+        console.error("Campo estoque-minimo não encontrado.");
+        return;
+
+    }
+
+    const estoqueMinimo = Number(campoEstoqueMinimo.value);
+
+
+    /* ----------------------------------------
+       GERAÇÃO DO CÓDIGO DO COMPONENTE
+    ---------------------------------------- */
+
+    // Conta os componentes existentes na tabela
+    const totalComponentes = corpoTabela.querySelectorAll("tr").length;
+
+    // Calcula o próximo número
+    const proximoNumero = totalComponentes + 1;
+
+    // Transforma o número em texto
+    const texto = proximoNumero.toString();
+
+    // Formata o número com zeros à esquerda
+    const numeroFormatado = texto.padStart(3, "0");
+
+    // Gera o código do componente
+    const codigoComponente = "COMP-" + numeroFormatado;
+
+
+    /* ----------------------------------------
+       OBJETO DO COMPONENTE
+    ---------------------------------------- */
+
+    const componente = {
+
+        codigo: codigoComponente,
+        nome: nomeComponente,
+        quantidade: quantidadeComponente,
+        marca: marcaComponente,
+        tamanho: tamanhoComponente,
+        estoque: estoqueMinimo
+
+    };
+
+
+    /* ----------------------------------------
+       ARMAZENAMENTO DOS COMPONENTES
+    ---------------------------------------- */
+
+    // Adiciona o objeto ao array
+    componentes.push(componente);
+
+    // Converte o array em texto JSON
+    const componentesJSON = JSON.stringify(componentes);
+
+    // Salva os componentes no localStorage
+    localStorage.setItem("componentes", componentesJSON);
+
 
     /* ----------------------------------------
        FINALIZAÇÃO DO CADASTRO
     ---------------------------------------- */
 
-    // Adiciona a nova linha à tabela
-    corpoTabela.appendChild(novaLinha);
+    // Cria a linha do componente cadastrado
+    criarLinhaComponente(componente);
 
     // Limpa os campos do formulário
     formComponente.reset();
@@ -340,3 +380,19 @@ formComponente.addEventListener("submit", function (event) {
     atualizarTabela();
 
 });
+
+
+/* ========================================
+   EXIBIÇÃO DOS COMPONENTES SALVOS
+======================================== */
+
+// Percorre o array de componentes recuperados
+componentes.forEach(function (componente) {
+
+    // Cria uma linha para cada componente
+    criarLinhaComponente(componente);
+
+});
+
+// Atualiza a tabela
+atualizarTabela();
