@@ -36,6 +36,25 @@ if (componentesSalvos !== null) {
 
 }
 
+let ultimoCodigo = 3;
+const codigoSalvo = localStorage.getItem("ultimoCodigo");
+
+if(codigoSalvo !== null) {
+    ultimoCodigo = Math.max(Number(codigoSalvo));
+}
+
+componentes.forEach(function (componente) {
+
+    const partes = componente.codigo.split("-");
+    const numero = Number(partes[1]);
+
+    if(numero > ultimoCodigo) {
+        ultimoCodigo = numero;
+    }
+
+});
+
+
 
 /* ========================================
    MENU LATERAL
@@ -238,6 +257,7 @@ function criarLinhaComponente(componente) {
 
     // Cria o ícone de editar
     const iconeEditar = document.createElement("i");
+
     iconeEditar.classList.add(
         "fa-solid",
         "fa-pen",
@@ -246,6 +266,7 @@ function criarLinhaComponente(componente) {
 
     // Cria o ícone de excluir
     const iconeExcluir = document.createElement("i");
+
     iconeExcluir.classList.add(
         "fa-solid",
         "fa-trash-can",
@@ -317,14 +338,10 @@ formComponente.addEventListener("submit", function (event) {
        GERAÇÃO DO CÓDIGO DO COMPONENTE
     ---------------------------------------- */
 
-    // Conta os componentes existentes na tabela
-    const totalComponentes = corpoTabela.querySelectorAll("tr").length;
-
-    // Calcula o próximo número
-    const proximoNumero = totalComponentes + 1;
+    ultimoCodigo++;
 
     // Transforma o número em texto
-    const texto = proximoNumero.toString();
+    const texto = ultimoCodigo.toString();
 
     // Formata o número com zeros à esquerda
     const numeroFormatado = texto.padStart(3, "0");
@@ -361,6 +378,8 @@ formComponente.addEventListener("submit", function (event) {
 
     // Salva os componentes no localStorage
     localStorage.setItem("componentes", componentesJSON);
+
+    localStorage.setItem("ultimocodigo", ultimoCodigo);
 
 
     /* ----------------------------------------
